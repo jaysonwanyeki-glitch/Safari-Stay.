@@ -1,4 +1,5 @@
 import CinematicForestHero from "@/components/CinematicForestHero";
+import HomeMarquees from "@/components/HomeMarquees";
 import TourCard from "@/components/TourCard";
 import { getFeaturedTours } from "@/lib/safari-tours-data";
 import type { PublicTour } from "@/lib/safari-tours-data";
@@ -15,6 +16,7 @@ export default async function Home() {
     <>
       {/* Full-screen cinematic forest welcome */}
       <CinematicForestHero />
+      <HomeMarquees />
 
       {featured.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14" aria-labelledby="featured-heading">

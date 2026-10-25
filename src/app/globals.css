@@ -365,6 +365,51 @@ body {
   filter: drop-shadow(0 0 6px rgba(227, 169, 79, 0.55));
 }
 
+/* ===== HomeMarquees — CSS-only infinite marquee strips ===== */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 44s linear infinite;
+}
+.marquee-track.marquee-reverse {
+  animation-name: marquee-right;
+}
+/* Pause on hover so readers can click/Read a quote */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+/* Each half is identical, so -50% == exactly one full list */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+/* Reduced motion: stop looping, let the strips scroll horizontally */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
 /* Reduced motion: show everything immediately, stop loops */
 @media (prefers-reduced-motion: reduce) {
   .hero-zoom,

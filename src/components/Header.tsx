@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { readLocale } from '@/lib/locale';
+import LanguageToggle from '@/components/LanguageToggle';
 
 export default function Header() {
   const pathname = usePathname();
@@ -69,6 +70,8 @@ export default function Header() {
           </div>
 
           <div id="navAuthArea" className="flex items-center gap-2"></div>
+
+        <LanguageToggle />
 
           <button onClick={toggleMobileMenu} aria-label="Toggle menu" className="lg:hidden w-10 h-10 rounded-xl bg-sand2 border border-black/10 grid place-items-center">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
