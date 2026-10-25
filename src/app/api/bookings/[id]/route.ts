@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
-import { db } from "@/db";
-import { bookings } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { getModels } from "@/db/models";
+import { bookingRef } from "@/lib/format";
+import { sendBookingCancelledEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -38,21 +38,20 @@ export async function PATCH(
     return Response.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  const existing = await db
-    .select({ id: bookings.id, status: bookings.status, checkIn: bookings.checkIn })
-    .from(bookings)
-    .where(eq(bookings.id, bookingId))
-    .limit(1);
-  if (existing.length === 0) {
+  const { Booking, Listing } = await getModels();
+  const existing = await Booking.findOne({ id: bookingId })
+    .select({ id: 1, status: 1, checkIn: 1 })
+    .lean();
+  if (!existing) {
     return Response.json({ error: "Booking not found" }, { status: 404 });
   }
-  const current = existing[0].status;
+  const current = existing.status;
 
   if (body.action === "confirm") {
     if (current !== "pending") {
       return Response.json({ error: "Only pending M-Pesa bookings can be confirmed" }, { status: 409 });
     }
-    await db.update(bookings).set({ status: "confirmed" }).where(eq(bookings.id, bookingId));
+    await Booking.updateOne({ id: bookingId }, { $set: { status: "confirmed" } });
     return Response.json({ ok: true, status: "confirmed" });
   }
 
@@ -60,13 +59,32 @@ export async function PATCH(
     if (current === "cancelled" || current === "completed") {
       return Response.json({ error: "This booking can no longer be cancelled" }, { status: 409 });
     }
-    if (!insideCancellationWindow(existing[0].checkIn)) {
+    if (!insideCancellationWindow(existing.checkIn)) {
       return Response.json(
         { error: "Free cancellation ended — check-in is within 48 hours." },
         { status: 409 },
       );
     }
-    await db.update(bookings).set({ status: "cancelled" }).where(eq(bookings.id, bookingId));
+    await Booking.updateOne({ id: bookingId }, { $set: { status: "cancelled" } });
+
+    // Send cancellation email (non-blocking)
+    const full = await Booking.findOne({ id: bookingId }).lean();
+    if (full) {
+      const listing = await Listing.findOne({ id: full.listingId })
+        .select({ title: 1 })
+        .lean();
+      sendBookingCancelledEmail({
+        guestName: full.guestName,
+        guestEmail: full.guestEmail,
+        ref: bookingRef(bookingId),
+        listingTitle: listing?.title ?? "",
+        checkIn: full.checkIn,
+        checkOut: full.checkOut,
+        totalKes: full.totalKes,
+        paymentMethod: full.paymentMethod,
+      }).catch((err) => console.error("[cancel] Email error:", err));
+    }
+
     return Response.json({ ok: true, status: "cancelled" });
   }
 

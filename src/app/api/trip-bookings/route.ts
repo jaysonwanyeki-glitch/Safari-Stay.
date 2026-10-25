@@ -1,11 +1,10 @@
 import { NextRequest } from "next/server";
 import { randomBytes } from "node:crypto";
-import { db } from "@/db";
-import { bookings, listings } from "@/db/schema";
-import { and, eq, gt, inArray, lt, ne } from "drizzle-orm";
+import { getModels, type ListingDoc } from "@/db/models";
 import { stayPricing } from "@/lib/seasons";
 import { SERVICE_FEE_RATE } from "@/lib/constants";
 import { bookingRef } from "@/lib/format";
+import { sendBookingConfirmationEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -96,10 +95,8 @@ export async function POST(req: NextRequest) {
   // Load the stays once — pricing + availability run server-side so the total
   // the guest is charged is the total we computed.
   const ids = [...new Set(items.map((i) => i.listingId))];
-  const listingRows = await db
-    .select()
-    .from(listings)
-    .where(inArray(listings.id, ids));
+  const { Listing, Booking } = await getModels();
+  const listingRows = await Listing.find({ id: { $in: ids } }).lean();
   const listingMap = new Map(listingRows.map((l) => [l.id, l]));
   for (const it of items) {
     if (!listingMap.has(it.listingId)) {
@@ -117,26 +114,22 @@ export async function POST(req: NextRequest) {
     discount: number;
     serviceFee: number;
     totalKes: number;
-    listing: (typeof listingRows)[number];
+    listing: ListingDoc;
   }[] = [];
 
   for (const it of items) {
     const listing = listingMap.get(it.listingId)!;
     const checkIn = addDays(startDate, it.day - 1);
     const checkOut = addDays(checkIn, it.nights);
-    const clash = await db
-      .select({ id: bookings.id })
-      .from(bookings)
-      .where(
-        and(
-          eq(bookings.listingId, it.listingId),
-          ne(bookings.status, "cancelled"),
-          lt(bookings.checkIn, checkOut),
-          gt(bookings.checkOut, checkIn),
-        ),
-      )
-      .limit(1);
-    if (clash.length > 0) {
+    const clash = await Booking.findOne({
+      listingId: it.listingId,
+      status: { $ne: "cancelled" },
+      checkIn: { $lt: checkOut },
+      checkOut: { $gt: checkIn },
+    })
+      .select({ id: 1 })
+      .lean();
+    if (clash) {
       return Response.json(
         { error: `${listing.title} is already booked on those dates`, listingId: it.listingId },
         { status: 409 },
@@ -172,29 +165,47 @@ export async function POST(req: NextRequest) {
   const itineraryRef = newItineraryRef();
   const status = paymentMethod === "mpesa" ? "pending" : "confirmed";
 
-  const inserted = await db
-    .insert(bookings)
-    .values(
-      legs.map((leg) => ({
-        listingId: leg.item.listingId,
-        guestName,
-        guestEmail,
-        guestPhone,
-        guestVerified,
-        checkIn: leg.checkIn,
-        checkOut: leg.checkOut,
-        guests,
-        nights: leg.nights,
-        totalKes: leg.totalKes,
-        paymentMethod,
-        status,
-        itineraryRef,
-        tripName: tripName || null,
-      })),
-    )
-    .returning({ id: bookings.id });
+  const inserted = await Booking.insertMany(
+    legs.map((leg) => ({
+      listingId: leg.item.listingId,
+      guestName,
+      guestEmail,
+      guestPhone,
+      guestVerified,
+      checkIn: leg.checkIn,
+      checkOut: leg.checkOut,
+      guests,
+      nights: leg.nights,
+      totalKes: leg.totalKes,
+      paymentMethod,
+      status,
+      itineraryRef,
+      tripName: tripName || null,
+    })),
+  );
+  const insertedIds = inserted.map((d) => d.id);
 
   const totalKes = legs.reduce((s, l) => s + l.totalKes, 0);
+
+  // Send confirmation emails for each leg (non-blocking)
+  for (let i = 0; i < insertedIds.length; i++) {
+    const ref = bookingRef(insertedIds[i]);
+    const leg = legs[i];
+    sendBookingConfirmationEmail({
+      guestName,
+      guestEmail,
+      ref,
+      listingTitle: leg.listing.title,
+      listingLocation: leg.listing.locationName,
+      checkIn: leg.checkIn,
+      checkOut: leg.checkOut,
+      nights: leg.nights,
+      guests,
+      totalKes: leg.totalKes,
+      paymentMethod,
+      hostName: leg.listing.hostName,
+    }).catch((err) => console.error("[trip-bookings] Email error:", err));
+  }
 
   return Response.json(
     {
@@ -202,11 +213,11 @@ export async function POST(req: NextRequest) {
       itineraryRef,
       tripName: tripName || null,
       totalKes,
-      count: inserted.length,
+      count: insertedIds.length,
       status,
-      bookings: inserted.map((r, i) => ({
-        id: r.id,
-        ref: bookingRef(r.id),
+      bookings: insertedIds.map((id, i) => ({
+        id,
+        ref: bookingRef(id),
         status,
         listingTitle: legs[i].listing.title,
         day: legs[i].item.day,

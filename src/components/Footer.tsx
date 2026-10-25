@@ -1,148 +1,82 @@
-import Link from "next/link";
-import { REGIONS } from "@/lib/constants";
-import { T } from "./Localized";
-import Logo from "./Logo";
+/* =======================================================
+   FOOTER COMPONENT - REIMAGINED
+   ======================================================= */
+'use client';
+
+import Link from 'next/link';
+import { REGIONS } from '@/lib/constants';
+import { T } from '@/components/Localized';
+import Logo from '@/components/Logo';
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-16 border-t-4 border-ember-600/80 bg-night text-sand-200">
-      <div className="border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center gap-2.5 px-6 py-6">
-          <Logo className="h-9 w-9 text-gold-300" />
+    <footer className="no-print bg-ink text-white/80 mt-16 border-t border-white/10 relative overflow-hidden">
+      <div className="shuka-bar h-[5px] w-full"></div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-9 mb-10">
           <div>
-            <p className="font-display text-lg font-bold leading-tight text-sand-50">
-              Safari<span className="text-gold-300">Stay</span>
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-xl bg-ochre text-white grid place-items-center font-bold">T</div>
+              <span className="font-display text-xl font-bold text-white">Tembea Kenya</span>
+            </div>
+            <p className="text-sm text-white/60 leading-relaxed mb-4">
+              Curated Kenyan safari circuits from the Great Migration of Maasai Mara to Diani Swahili sands and Amboseli super-tuskers. Powered by Stripe Checkout & local M-Pesa.
             </p>
-            <p className="text-xs text-sand-400">
-              <T k="footer.taglineSmall" />
-            </p>
+            <div className="flex flex-wrap gap-2 text-[11px] font-bold">
+              <span className="bg-stripeViolet text-white px-2.5 py-1 rounded-md">Stripe PCI-DSS</span>
+              <span className="bg-mpesaGreen text-white px-2.5 py-1 rounded-md">M-PESA STK</span>
+              <span className="bg-white/10 text-white px-2.5 py-1 rounded-md">KWS Certified</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-savannaGold mb-3">Signature Safaris</h4>
+            <ul className="space-y-2 text-sm text-white/70">
+              <li><a href="#/tour/maasai-mara-great-migration" className="hover:text-white">Maasai Mara Migration (4D)</a></li>
+              <li><a href="#/tour/amboseli-elephant-trail" className="hover:text-white">Amboseli Super-Tuskers (3D)</a></li>
+              <li><a href="#/tour/diani-beach-escape" className="hover:text-white">Diani & Wasini Dhow (5D)</a></li>
+              <li><a href="#/tour/samburu-special-five" className="hover:text-white">Samburu Northern Frontier (4D)</a></li>
+              <li><a href="#/tour/mount-kenya-summit-trek" className="hover:text-white">Mount Kenya Pt Lenana (5D)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-savannaGold mb-3">Explorer Hub</h4>
+            <ul className="space-y-2 text-sm text-white/70">
+              <li><a href="#/tours" className="hover:text-white">All Kenyan Circuits (Public)</a></li>
+              <li><a href="#/login" className="hover:text-white">Log In to Book & Review</a></li>
+              <li><a href="#/signup" className="hover:text-white">Create Traveler Account</a></li>
+              <li><a href="#/dashboard?tab=bookings" className="hover:text-white">My Confirmed E-Tickets</a></li>
+              <li><a href="#/dashboard?tab=reviews" className="hover:text-white">Manage My Reviews</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-savannaGold mb-3">Safari Dispatch & Stack</h4>
+            <p className="text-sm text-white/60 mb-3">Weekly river crossing updates & early bird departures. Hakuna spam.</p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                (e.target as HTMLFormElement).reset();
+              }}
+              className="flex gap-2"
+            >
+              <input type="email" required placeholder="traveler@safari.co.ke" className="bg-white/10 border border-white/20 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/40 focus:outline-none focus:border-ochre flex-1" />
+              <button type="submit" className="bg-ochre hover:bg-ochreDark text-white text-xs font-bold rounded-xl px-4 py-2 transition">
+                Join
+              </button>
+            </form>
+            <button className="mt-4 text-xs text-savannaGold hover:underline flex items-center gap-1">
+              <span>Inspect config.env / MongoDB schema</span> &rarr;
+            </button>
           </div>
         </div>
-      </div>
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 py-12 md:grid-cols-4">
-        <div>
-          <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-gold-300">
-            <T k="footer.support" />
-          </h4>
-          <ul className="space-y-2 text-sm text-sand-300">
-            <li>
-              <Link href="/about" className="transition hover:text-white hover:underline">
-                <T k="footer.about" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/bookings" className="transition hover:text-white hover:underline">
-                <T k="nav.bookings" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/trip" className="transition hover:text-white hover:underline">
-                <T k="footer.trip" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/help" className="transition hover:text-white hover:underline">
-                <T k="footer.help" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/safety" className="transition hover:text-white hover:underline">
-                <T k="footer.safety" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/cancellations" className="transition hover:text-white hover:underline">
-                <T k="footer.cancelOpts" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/report" className="transition hover:text-white hover:underline">
-                <T k="footer.report" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/travel" className="transition hover:text-white hover:underline">
-                <T k="footer.travel" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/sites" className="transition hover:text-white hover:underline">
-                <T k="footer.sites" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/activities" className="transition hover:text-white hover:underline">
-                <T k="footer.activities" />
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-gold-300">
-            <T k="footer.regions" />
-          </h4>
-          <ul className="space-y-2 text-sm text-sand-300">
-            {REGIONS.slice(0, 5).map((r) => (
-              <li key={r.name}>
-                <Link href={`/listings?region=${encodeURIComponent(r.name)}`} className="transition hover:text-white hover:underline">
-                  {r.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-gold-300">
-            <T k="footer.hosting" />
-          </h4>
-          <ul className="space-y-2 text-sm text-sand-300">
-            <li>
-              <Link href="/hosting" className="transition hover:text-white hover:underline">
-                <T k="footer.hosting1" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/hosting#resources" className="transition hover:text-white hover:underline">
-                <T k="footer.hosting2" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/hosting#community" className="transition hover:text-white hover:underline">
-                <T k="footer.hosting3" />
-              </Link>
-            </li>
-            <li>
-              <Link href="/hosting#responsible" className="transition hover:text-white hover:underline">
-                <T k="footer.hosting4" />
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-gold-300">SafariStay Kenya</h4>
-          <p className="text-sm leading-relaxed text-sand-300">
-            <T k="footer.tagline" />
-          </p>
-        </div>
-      </div>
-      <div className="border-t border-white/10 px-6 py-5">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-xs text-sand-400 sm:flex-row">
-          <p>
-            <T k="footer.copyright" vars={{ year }} />
-          </p>
-          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <Link href="/terms" className="transition hover:text-white hover:underline">
-              Terms
-            </Link>
-            <span aria-hidden>·</span>
-            <Link href="/privacy" className="transition hover:text-white hover:underline">
-              Privacy
-            </Link>
-            <span aria-hidden>·</span>
-            <span>Properties are real &amp; rates are published seasonal rates</span>
-            <span aria-hidden>·</span>
-            <span>Photos © Pexels · Weather © Open-Meteo · FX © ExchangeRate-API · Maps © OpenStreetMap</span>
+
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-3">
+          <p>&copy; 2026 Tembea Kenya — Wanderlust Expeditions Ltd. Nairobi, Kenya.</p>
+          <p className="font-mono text-[11px] text-white/60">
+            Local Node/Express: <span className="text-emerald-400">localhost:8000</span> | DB: <span className="text-emerald-400">tembea-kenya</span>
           </p>
         </div>
       </div>

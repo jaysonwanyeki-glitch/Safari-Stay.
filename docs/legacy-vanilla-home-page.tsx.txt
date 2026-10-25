@@ -1,0 +1,721 @@
+/* =======================================================
+   1. DATA DEFINITIONS: 9 ICONIC KENYAN SAFARI EXPEDITIONS
+   ======================================================= */
+const TOURS = [
+  {
+    id: 'maasai-mara-great-migration',
+    name: 'Maasai Mara Great Migration & River Crossing',
+    slug: 'maasai-mara-great-migration',
+    location: 'Maasai Mara National Reserve, Narok',
+    region: 'Rift Valley / Narok',
+    duration: 4,
+    maxGroup: 10,
+    difficulty: 'medium',
+    priceKsh: 89500,
+    originalKsh: 105000,
+    lat: -1.4933,
+    lng: 35.1439,
+    baseRating: 4.9,
+    baseCount: 428,
+    cover: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Experience the 8th wonder of the world: 1.5 million wildebeest, Nile crocodiles, Big Cats, and Maasai warriors.',
+    description: 'Karibu Maasai Mara! Our signature 4-day Kenyan safari takes you across the Great Rift Valley into the wildlife mecca of Africa. Travel in a customized 4x4 pop-up roof Toyota Land Cruiser with a Silver-certified Maasai driver-guide. Watch heart-stopping Mara River crossings, track black-maned lion prides in Musiara swamp, enjoy bush sundowners under umbrella acacias, and take part in traditional leaping dances at an authentic Maasai Manyatta.',
+    highlights: [
+      'Watch dramatic Mara & Talek river wildebeest crossings',
+      'Unrivaled big cat density: lions, cheetahs, and elusive leopards',
+      'Luxury tented camp on the riverbank with hippo pools',
+      'Maasai warrior village welcome & boma blessing'
+    ],
+    includes: [
+      '3 Nights luxury tented safari camp accommodation',
+      'Narok County Government park entrance & conservation fees',
+      'Custom 4x4 Land Cruiser with pop-up roof & inverter power',
+      'Silver-certified professional Maasai safari guide',
+      'Full-board meals + daily game-drive bush picnics',
+      'Unlimited drinking mineral water & evening camp sundowners'
+    ],
+    itinerary: [
+      { day: 1, title: 'Nairobi to Great Rift Valley & Maasai Mara', desc: '06:30 pick-up in Nairobi. Panoramic viewpoint stop overlooking Mt. Longonot. Arrive in the Mara for hot lunch, followed by a golden-hour maiden game drive.' },
+      { day: 2, title: 'Full Day Mara River Tracking & Musiara Marsh', desc: 'Pre-dawn game drive for big cats. Track migration herds at lookout points 1 & 2 along the Mara River. Picnic lunch under an umbrella acacia tree.' },
+      { day: 3, title: 'Dawn Balloon Safari & Maasai Manyatta Cultural Tour', desc: 'Optional sunrise hot-air balloon flight. Afternoon visit to an authentic Maasai boma with traditional leaping dance (Adumu), storytelling and beadcraft.' },
+      { day: 4, title: 'Sunrise Bush Drive & Return to Nairobi', desc: 'Final morning search for leopards and black rhinos. Hearty camp brunch, then drive back to Nairobi CBD or Jomo Kenyatta International Airport.' }
+    ],
+    guides: [
+      { name: 'Ole Lekina David', role: 'Lead Maasai Tracker & Silver Guide' },
+      { name: 'Faith Wanjiku', role: 'Avian Specialist & Wildlife Biologist' }
+    ],
+    availableDates: ['2026-11-14', '2026-12-10', '2027-01-18', '2027-07-20']
+  },
+  {
+    id: 'amboseli-elephant-trail',
+    name: 'Amboseli Super-Tuskers & Kilimanjaro Views',
+    slug: 'amboseli-elephant-trail',
+    location: 'Amboseli National Park, Kajiado County',
+    region: 'Southern Kenya / Kajiado',
+    duration: 3,
+    maxGroup: 12,
+    difficulty: 'easy',
+    priceKsh: 68500,
+    originalKsh: 79000,
+    lat: -2.6527,
+    lng: 37.2600,
+    baseRating: 4.8,
+    baseCount: 312,
+    cover: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Iconic elephant herds marching across emerald swamps with the 5,895m snow-cap of Mount Kilimanjaro in the backdrop.',
+    description: 'There is no sight on earth quite like sunrise in Amboseli. Hundred-strong elephant families, led by matriarchs with tusks touching the grass, trek across shimmering soda flats into the Enkongo Narok swamps while the snow-dusted dome of Kilimanjaro pierces the equatorial sky. Climb Observation Hill for a panoramic 360-degree vista of bathing hippos, pelicans, and roaming buffalos.',
+    highlights: [
+      'Unrivaled views of Mount Kilimanjaro across soda lakes',
+      'Photograph Africa’s famous giant Super-Tusker elephants',
+      'Climb Observation Hill for 360-degree wetland sundowners',
+      'Maasai beadwork cooperative visit in Kimana sanctuary'
+    ],
+    includes: [
+      '2 Nights boutique lodge accommodation with Kilimanjaro view',
+      'Kenya Wildlife Service (KWS) conservation fees',
+      'Professional 4x4 safari cruiser with pop-up roof',
+      'All full-board gourmet meals & bush lunches',
+      'Pickup & drop-off anywhere in Nairobi or Emali train station'
+    ],
+    itinerary: [
+      { day: 1, title: 'Nairobi to Amboseli via Emali Plains', desc: 'Drive south through scenic Kamba ranchlands. Check in at safari lodge, hot lunch, and afternoon swamp safari.' },
+      { day: 2, title: 'Golden Hour Kilimanjaro Shoot & Observation Hill', desc: '05:45 departure for crystal-clear photography of Kili. Explore Enkongo Narok marshlands and summit Observation Hill.' },
+      { day: 3, title: 'Morning Game Drive & Return to Nairobi', desc: 'Breakfast overlooking the waterhole, final elephant photo opportunities, and transfer back to Nairobi.' }
+    ],
+    guides: [
+      { name: 'Joseph Ole Sadera', role: 'Amboseli Research & Elephant Tracker' },
+      { name: 'Sarah Chebet', role: 'Landscape & Wildlife Photographer' }
+    ],
+    availableDates: ['2026-11-20', '2026-12-18', '2027-02-05']
+  },
+  {
+    id: 'diani-beach-escape',
+    name: 'Diani Beach Turquoise Coast & Wasini Dhow',
+    slug: 'diani-beach-escape',
+    location: 'Diani Beach & Wasini Island, Kwale',
+    region: 'Swahili Coast / Kwale',
+    duration: 5,
+    maxGroup: 14,
+    difficulty: 'easy',
+    priceKsh: 54900,
+    originalKsh: 65000,
+    lat: -4.2754,
+    lng: 39.5856,
+    baseRating: 4.9,
+    baseCount: 365,
+    cover: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Powder-white coral sands, traditional Arabian dhow cruise, wild dolphin swimming, and Swahili seafood banquets.',
+    description: 'Voted Africa’s leading beach destination multiple times, Diani is the jewel of the Swahili Coast. Sail on a hand-hewn Jahazi dhow to Kisite-Mpunguti Marine National Park, snorkel alongside hawksbill sea turtles and spinner dolphins, feast on coconut crab and saffron pilau on Wasini Island, and paddle a sunset dugout canoe into the Kongo River mangrove estuary.',
+    highlights: [
+      'Traditional wooden dhow sail to Kisite Marine National Park',
+      'Snorkel pristine coral gardens with wild dolphins & turtles',
+      'Swahili seafood feast on Wasini Island with coconut crab',
+      'Sunset canoe safari on Kongo River estuary where forest meets sea'
+    ],
+    includes: [
+      '4 Nights oceanfront boutique resort in Diani Beach',
+      'Full-day Wasini Island dhow cruise & marine park permits',
+      'Daily buffet breakfasts and 3 seafood dinners',
+      'Return transfers from Ukunda airstrip or Mombasa SGR station'
+    ],
+    itinerary: [
+      { day: 1, title: 'Arrival in Ukunda / Diani Beach', desc: 'Welcome madafu fresh coconut drink, resort check-in, and barefoot sunset stroll along Galu beach.' },
+      { day: 2, title: 'Kisite Marine Park & Wasini Dhow Cruise', desc: 'Early drive to Shimoni port. Board dhow, swim with dolphins, snorkel coral reefs, and feast on Wasini crab.' },
+      { day: 3, title: 'Colobus Monkey Sanctuary & Beach Leisure', desc: 'Morning visit to the Colobus Conservation forest, afternoon kite-surfing taster or spa massage.' },
+      { day: 4, title: 'Kongo Mosque & River Sunset Canoe', desc: 'Visit the 14th-century coral mosque and paddle up the mangrove estuary as the golden sun dips into the palms.' },
+      { day: 5, title: 'Morning Swim & Departure', desc: 'Farewell coastal breakfast and transfer to Ukunda Airstrip or Mombasa SGR train station.' }
+    ],
+    guides: [
+      { name: 'Capt. Ali Bakari', role: 'Senior Dhow Captain & Swahili Marine Guide' }
+    ],
+    availableDates: ['2026-11-25', '2026-12-24', '2027-01-15']
+  },
+  {
+    id: 'lamu-island-retreat',
+    name: 'Lamu Old Town Slow Island & Dhow Retreat',
+    slug: 'lamu-island-retreat',
+    location: 'Lamu Archipelago, Lamu County',
+    region: 'Swahili Coast / Lamu',
+    duration: 4,
+    maxGroup: 8,
+    difficulty: 'easy',
+    priceKsh: 62900,
+    originalKsh: 74000,
+    lat: -2.2717,
+    lng: 40.9020,
+    baseRating: 4.9,
+    baseCount: 198,
+    cover: 'https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'UNESCO World Heritage car-free stone town, lateen sail sunsets, Shela sand dunes, and 700 years of Swahili poetry.',
+    description: 'Lamu is an enchanted archipelago where time slows to the rhythm of the tides. With zero cars on the island, get around on foot or donkey back through narrow coral stone alleyways framed by carved mahogany doors. Stay in a restored 18th-century merchant house in Shela, hike golden rolling sand dunes, and glide through mangrove waterways on a private sunset dhow.',
+    highlights: [
+      'Stay in an authentic restored coral-stone Swahili courtyard house',
+      'Sunset Mozambique Channel dhow sail with samosas & spiced tea',
+      'Guided historical walking tour of UNESCO Lamu Old Town & Fort',
+      'Hike the sweeping dunes of Shela Beach to Kipungani'
+    ],
+    includes: [
+      '3 Nights luxury Swahili merchant house with private plunge pool',
+      'Domestic flights Nairobi Wilson &rarr; Lamu Manda return',
+      'Private boat transfers between Manda and Shela village',
+      'Daily Swahili breakfasts & candlelit rooftop seafood dinner',
+      'Private sunset dhow cruise around Lamu Archipelago'
+    ],
+    itinerary: [
+      { day: 1, title: 'Fly to Manda Island & Speedboat to Shela', desc: 'Scenic flight over Tana River delta. Speedboat across the channel to Shela village. Rooftop welcome dinner.' },
+      { day: 2, title: 'Lamu Old Town Architecture & Donkey Sanctuaries', desc: 'Guided walk through 14th-century alleys, German Post Office, Lamu Museum, and woodcarving ateliers.' },
+      { day: 3, title: 'Takwa Ruins & High-Tide Mangrove Dhow Cruise', desc: 'Sail across to Manda ruins at high tide, grilled snapper picnic on an empty sand spit, lateen sail home.' },
+      { day: 4, title: 'Shela Dunes Sunrise Walk & Return Flight', desc: 'Early morning hike over the pristine dunes, last dip in the Indian Ocean, and boat transfer to Manda Airport.' }
+    ],
+    guides: [
+      { name: 'Fumo Mahmoud', role: 'Swahili Historian & Cultural Guide' }
+    ],
+    availableDates: ['2026-12-05', '2027-01-10', '2027-02-14']
+  },
+  {
+    id: 'mount-kenya-summit-trek',
+    name: 'Mount Kenya Summit Trek (Point Lenana 4,985m)',
+    slug: 'mount-kenya-summit-trek',
+    location: 'Mount Kenya National Park, Nyeri / Meru',
+    region: 'Central Highlands / Mt Kenya',
+    duration: 5,
+    maxGroup: 10,
+    difficulty: 'difficult',
+    priceKsh: 72500,
+    originalKsh: 85000,
+    lat: -0.1521,
+    lng: 37.3084,
+    baseRating: 4.8,
+    baseCount: 245,
+    cover: 'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Traverse the Sirimon to Chogoria route through afro-alpine heather, giant lobelias, and emerald tarns to sunrise at 4,985m.',
+    description: 'Kirinyaga — the ancestral mountain of the gods. Conquer Africa’s second highest peak via its most scenic traverse: ascending the gentle bamboo valleys of the Sirimon route and descending the dramatic Gorges Valley of Chogoria. Stand at the frozen summit of Point Lenana as the sun breaks over the equator, casting the massive shadow of Batian and Nelion across a sea of clouds.',
+    highlights: [
+      'Sunrise summit push to Point Lenana (4,985m) on the Equator',
+      'Sirimon up, breathtaking Chogoria Gorges Valley descent down',
+      'Trek among giant lobelias, groundsels, and alpine Lake Michaelson',
+      'Full mountain team: KWS certified guide, chef & dedicated porters'
+    ],
+    includes: [
+      '4 Nights mountain hut & banda accommodation with mattresses',
+      'All KWS park fees, mountain rescue fees & camping levies',
+      'Licensed lead mountain guide, professional cook, and porters',
+      'All high-energy mountain meals + hot drinks and soups',
+      'Return 4x4 mountain transport from Nairobi'
+    ],
+    itinerary: [
+      { day: 1, title: 'Nairobi to Sirimon Gate & Old Moses Camp (3,300m)', desc: 'Drive to Nanyuki, cross the Equator, register at Sirimon gate. 9km hike through montane forest to Old Moses.' },
+      { day: 2, title: 'Mackinder Valley to Shipton Camp (4,200m)', desc: 'Trek through Mackinder Valley among giant groundsel trees directly under the towering volcanic peaks.' },
+      { day: 3, title: 'Acclimatization Hike to Kami Tarn & Hausberg Col', desc: 'Short high-altitude hike to adapt to the thin air, hot mountain lunch, early dinner, and summit rest.' },
+      { day: 4, title: '03:00 Summit Push & Point Lenana (4,985m) &rarr; Chogoria', desc: 'Alpine dawn push to Lenana summit. Watch the curvature of the earth light up, descend past Hall Tarns to Bandas.' },
+      { day: 5, title: 'Bamboo Forest Walk to Chogoria Town & Nairobi', desc: 'Morning walk down through bamboo thickets, 4x4 transfer to Chogoria town for celebratory lunch, return to Nairobi.' }
+    ],
+    guides: [
+      { name: 'Peter Mwangi', role: 'Senior Alpine Lead & Mountain Rescue Guide' }
+    ],
+    availableDates: ['2026-11-28', '2027-01-08', '2027-02-18']
+  },
+  {
+    id: 'samburu-special-five',
+    name: 'Samburu Special Five & Ewaso Nyiro River',
+    slug: 'samburu-special-five',
+    location: 'Samburu National Reserve, Isiolo',
+    region: 'Northern Frontier / Isiolo',
+    duration: 4,
+    maxGroup: 10,
+    difficulty: 'medium',
+    priceKsh: 78900,
+    originalKsh: 92000,
+    lat: 0.6167,
+    lng: 37.5333,
+    baseRating: 4.8,
+    baseCount: 182,
+    cover: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1535941339077-2dd1c7963098?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Rugged northern frontier, doum palms, and rare species: Grevy zebra, reticulated giraffe, gerenuk, and Beisa oryx.',
+    description: 'North of Mount Kenya, the landscape transforms into arid acacia wilderness split by the chocolate-brown waters of the Ewaso Nyiro River. Samburu is famous for species that do not occur in southern Kenya: the long-necked gerenuk feeding on its hind legs, dazzling reticulated giraffes, endangered Grevy’s zebras, and the blue-legged Somali ostrich.',
+    highlights: [
+      'Spot all Samburu Special Five species found only north of the equator',
+      'Track leopards lounging in doum palms along Ewaso Nyiro',
+      'Visit a Samburu warrior manyatta and hear singing wells',
+      'Bathe in the natural crystal spring pools of Buffalo Springs'
+    ],
+    includes: [
+      '3 Nights luxury tented safari camp beside the river',
+      'Samburu & Buffalo Springs National Reserve park tickets',
+      'Custom 4x4 Land Cruiser with pop-up photography hatches',
+      'Full-board dining including riverside bush dinner',
+      'Samburu community conservancy development levies'
+    ],
+    itinerary: [
+      { day: 1, title: 'Nairobi to Equator & Samburu Reserve', desc: 'Drive past pineapple fields of Thika and cross the Equator at Nanyuki. Afternoon arrival and sundowner game drive.' },
+      { day: 2, title: 'Special Five Tracking & Buffalo Springs Pools', desc: 'Full-day game drive tracking reticulated giraffes, Beisa oryx, and gerenuk. Picnic beside the spring.' },
+      { day: 3, title: 'Koitogor Hill Climb & Samburu Singing Wells', desc: 'Morning leopard search along riverbanks, afternoon visit with Samburu elders and warrior clan.' },
+      { day: 4, title: 'Sunrise Safari & Return to Nairobi', desc: 'Final morning drive for cheetahs, bush breakfast, and leisurely drive back to Nairobi CBD.' }
+    ],
+    guides: [
+      { name: 'Lentiron Lekapanai', role: 'Samburu Senior Tracker & Naturalist' }
+    ],
+    availableDates: ['2026-11-18', '2026-12-22', '2027-02-12']
+  },
+  {
+    id: 'tsavo-red-elephants',
+    name: 'Tsavo Red Elephants & Mzima Springs Oasis',
+    slug: 'tsavo-red-elephants',
+    location: 'Tsavo East & West National Parks, Taita-Taveta',
+    region: 'Coast Hinterland / Tsavo',
+    duration: 3,
+    maxGroup: 14,
+    difficulty: 'easy',
+    priceKsh: 58900,
+    originalKsh: 69000,
+    lat: -2.5000,
+    lng: 38.5000,
+    baseRating: 4.7,
+    baseCount: 254,
+    cover: 'https://images.unsplash.com/photo-1535941339077-2dd1c7963098?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1535941339077-2dd1c7963098?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Ochre-red dust elephants, crystal underwater hippo observation chambers, and black Shetani lava flows.',
+    description: 'Kenya’s grandest historic wilderness! Tsavo is legendary for its rust-red elephants who dust-bathe in the volcanic soil. Journey to Mzima Springs, where 250 million liters of crystal water gush daily from Chyulu Hills, and watch hippos and schools of barbel fish from an underwater glass observatory. Continue past the black obsidian ridges of Shetani Lava Flow.',
+    highlights: [
+      'Encounter herds of ochre-red elephants at Mudanda Rock',
+      'Walk the underwater glass chamber at Mzima Springs with hippos',
+      'Explore Shetani lava flow and Chaimu crater',
+      'Optional Madaraka Express SGR high-speed train link'
+    ],
+    includes: [
+      '2 Nights lodge with floodlit waterhole view',
+      'KWS Tsavo West & Tsavo East conservation fees',
+      '4x4 safari cruiser with knowledgeable safari chauffeur',
+      'All full-board meals + bottled spring water',
+      'Guided ranger escort at Mzima Springs nature trail'
+    ],
+    itinerary: [
+      { day: 1, title: 'Nairobi to Tsavo West (Mzima & Shetani Lava)', desc: 'Morning departure via Mtito Andei gate. Visit Mzima Springs underwater observatory, check in for waterhole dinner.' },
+      { day: 2, title: 'Tsavo West to Tsavo East & Mudanda Rock', desc: 'Traverse into the open plains of Tsavo East. Spot red elephants and maneless lions near Aruba Dam.' },
+      { day: 3, title: 'Sunrise Safari & Transfer to Nairobi or Mombasa', desc: 'Final morning drive, breakfast, and transfer back to Nairobi or onwards to the Mombasa coast.' }
+    ],
+    guides: [
+      { name: 'Daniel Mwakio', role: 'Taita-Tsavo Wildlife Ranger Guide' }
+    ],
+    availableDates: ['2026-11-12', '2026-12-16', '2027-01-26']
+  },
+  {
+    id: 'nakuru-naivasha-lakes',
+    name: 'Rift Valley Lakes: Flamingo & Rhino Trail',
+    slug: 'nakuru-naivasha-lakes',
+    location: 'Lake Nakuru & Lake Naivasha',
+    region: 'Great Rift Valley / Nakuru',
+    duration: 2,
+    maxGroup: 16,
+    difficulty: 'easy',
+    priceKsh: 38500,
+    originalKsh: 46000,
+    lat: -0.3031,
+    lng: 36.0800,
+    baseRating: 4.7,
+    baseCount: 325,
+    cover: 'https://images.unsplash.com/photo-1497206365907-f5e630693df8?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1497206365907-f5e630693df8?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Endangered white & black rhino sanctuary, pink flamingo shores, and boat safaris among Lake Naivasha hippos.',
+    description: 'The ultimate weekend escape from Nairobi! Discover Lake Nakuru, one of the premier rhino sanctuaries in Africa where both black and white rhinos thrive beneath yellow-barked fever trees. Climb to Baboon Cliff for dizzying views of the alkaline lake. Next morning, glide on Lake Naivasha on a private motorboat to Crescent Island for a walking safari alongside giraffes and zebras.',
+    highlights: [
+      'Track endangered black and white rhinos at close range',
+      'Climb Baboon Cliff & Makalia Falls in Lake Nakuru',
+      'Private boat safari among pods of hippos and fish eagles',
+      'Predator-free walking safari on Crescent Island with giraffes'
+    ],
+    includes: [
+      '1 Night luxury lake resort accommodation',
+      'Lake Nakuru National Park KWS entrance ticket',
+      'Private Naivasha boat excursion & Crescent Island walking pass',
+      'Full-board buffet dining and dedicated safari vehicle'
+    ],
+    itinerary: [
+      { day: 1, title: 'Nairobi to Lake Nakuru National Park', desc: 'Morning drive down the Rift Valley escarpment. Full afternoon game drive for rhinos, leopards and flamingos.' },
+      { day: 2, title: 'Naivasha Boat Safari & Crescent Island Walk &rarr; Nairobi', desc: 'Drive to Lake Naivasha for boat safari among hippos. Walk with giraffes on Crescent Island, return to Nairobi.' }
+    ],
+    guides: [
+      { name: 'Kevin Njoroge', role: 'Rift Valley Naturalist & Birding Guide' }
+    ],
+    availableDates: ['2026-11-07', '2026-11-21', '2026-12-05', '2027-01-16']
+  },
+  {
+    id: 'nairobi-city-safari',
+    name: 'Nairobi National Park & Giraffe Sanctuary Day Safari',
+    slug: 'nairobi-city-safari',
+    location: 'Nairobi National Park & Karen',
+    region: 'Capital / Nairobi',
+    duration: 1,
+    maxGroup: 18,
+    difficulty: 'easy',
+    priceKsh: 14900,
+    originalKsh: 18500,
+    lat: -1.3733,
+    lng: 36.8583,
+    baseRating: 4.8,
+    baseCount: 540,
+    cover: 'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=80',
+    gallery: [
+      'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80'
+    ],
+    summary: 'Lions against city glass skyscrapers, hand-feeding endangered Rothschild giraffes, and authentic bead factory.',
+    description: 'Nairobi is the only capital city on planet Earth that borders a true wild national park! Perfect for short trips or airport layovers. Photograph wild black rhinos and lions prowling with high-rise skyscrapers in the background. Visit the Giraffe Centre to feed rare Rothschild giraffes from an elevated platform, and explore the Kobe Tough Women’s bead workshop.',
+    highlights: [
+      'Photograph lions and rhinos framed against Nairobi skyline',
+      'Hand-feed endangered Rothschild giraffes at the Giraffe Centre',
+      'Visit the historic Ivory Burning Site Monument',
+      'Authentic Kenyan nyama choma barbecue lunch included'
+    ],
+    includes: [
+      'Nairobi National Park and Giraffe Centre entrance tickets',
+      '4x4 pop-up roof safari vehicle with hotel/airport transfers',
+      'Traditional Kenyan roast meat lunch or vegetarian feast',
+      'Experienced urban wildlife guide'
+    ],
+    itinerary: [
+      { day: 1, title: '06:15 Dawn Safari &rarr; Giraffe Centre &rarr; Nyama Choma', desc: 'Dawn park game drive for big cats and rhinos. 11:30 Giraffe Centre visit, pottery workshop, lunch, and 16:30 drop-off.' }
+    ],
+    guides: [
+      { name: 'Brian Otieno', role: 'Nairobi Resident Wildlife Guide' }
+    ],
+    availableDates: ['2026-11-06', '2026-11-13', '2026-11-27', '2026-12-11']
+  }
+];
+
+/* =======================================================
+   2. HELPER FUNCTIONS (same as in the pasted code)
+   ======================================================= */
+const moneyKsh = (num) => 'KSh ' + Number(num).toLocaleString('en-KE');
+const moneyUsd = (num) => '~$ ' + Math.round(Number(num) / 129).toLocaleString('en-US') + ' USD';
+const formatDate = (iso) => new Date(iso).toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric' });
+const escapeHtml = (str) => String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+const starsHtml = (rating, size = 15) => {
+  let out = '';
+  for (let i = 1; i <= 5; i++) {
+    const fill = i <= Math.round(rating) ? '#F49E17' : '#E0D5C5';
+    out += `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" class="inline-block"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>`;
+  }
+  return `<span class="inline-flex items-center gap-0.5">${out}</span>`;
+};
+const diffBadge = (diff) => {
+  const map = {
+    easy: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    medium: 'bg-amber-100 text-amber-800 border-amber-300',
+    difficult: 'bg-rose-100 text-rose-800 border-rose-300'
+  };
+  return `<span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full border ${map[diff] || map.easy}">${diff}</span>`;
+};
+const showToast = (message, type = 'info') => {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  const colors = {
+    success: 'border-l-4 border-emerald-500 bg-white text-ink',
+    error: 'border-l-4 border-rose-500 bg-white text-ink',
+    info: 'border-l-4 border-ochre bg-white text-ink'
+  };
+  const icons = {
+    success: '✅',
+    error: '⚠️',
+    info: '🦁'
+  };
+  toast.className = `p-4 rounded-xl shadow-soft border border-black/10 flex items-start gap-3 text-sm font-semibold pointer-events-auto transform transition-all duration-300 translate-x-10 opacity-0 ${colors[type] || colors.info}`;
+  toast.innerHTML = `
+    <span class="text-base shrink-0">${icons[type] || '✨'}</span>
+    <div class="flex-1">${message}</div>
+    <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-black text-xs font-bold">✕</button>
+  `;
+  container.appendChild(toast);
+  requestAnimationFrame(() => {
+    toast.classList.remove('translate-x-10', 'opacity-0');
+  });
+  setTimeout(() => {
+    toast.classList.add('translate-x-10', 'opacity-0');
+    setTimeout(() => toast.remove(), 350);
+  }, 4200);
+};
+
+/* =======================================================
+   3. TOUR CARD COMPONENT
+   ======================================================= */
+function TourCardComponent(tour) {
+  const { avg, count } = computeTourRating(tour);
+  const user = getCurrentUser();
+  const wishStore = DB.get('TK_WISH', {});
+  const isSaved = user && (wishStore[user.id] || []).includes(tour.id);
+
+  return `
+    <article class="card-lift bg-white/95 backdrop-blur rounded-[24px] overflow-hidden border border-amber-900/10 shadow-card flex flex-col group">
+      <div class="relative h-56 overflow-hidden">
+        <a href="#/tour/${tour.id}">
+          <img src="${tour.cover}" alt="${escapeHtml(tour.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </a>
+        <div class="absolute top-3 left-3 flex gap-2">
+          <span class="bg-ink/80 text-amber-200 backdrop-blur text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+            📍 ${escapeHtml(tour.region)}
+          </span>
+          ${diffBadge(tour.difficulty)}
+        </div>
+        <button onclick="toggleWishlist('${tour.id}')" title="Save to Wishlist" class="absolute top-3 right-3 w-9 h-9 rounded-full ${isSaved ? 'bg-ochre text-white' : 'bg-white/90 text-ink'} backdrop-blur grid place-items-center hover:scale-110 transition shadow">
+          ${isSaved ? '♥' : '♡'}
+        </button>
+        <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur text-ink px-2.5 py-1 rounded-up text-xs font-bold flex items-center gap-1.5 shadow">
+          ${starsHtml(avg, 12)}
+          <span>${avg}</span>
+          <span class="text-slate-500 font-medium text-[11px]">(${count})</span>
+        </div>
+        ${tour.originalKsh ? `<span class="absolute bottom-3 right-3 bg-kenyaRed text-white text-[10px] font-bold px-2 py-1 rounded-full shadow">SAVE ${moneyKsh(tour.originalKsh - tour.priceKsh)}</span>` : ''}
+      </div>
+
+      <div class="p-5 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-1">
+            <span>⏱ ${tour.duration} ${tour.duration === 1 ? 'Day' : 'Days'}</span>
+            <span>•</span>
+            <span>👥 Max ${tour.maxGroup} guests</span>
+            <span>•</span>
+            <span class="text-emerald-700 font-bold">Open to browse</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-ink leading-snug hover:text-ochre transition">
+            <a href="#/tour/${tour.id}">${escapeHtml(tour.name)}</a>
+          </h3>
+          <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+            ${escapeHtml(tour.summary)}
+          </p>
+        </div>
+
+        <div class="pt-4 mt-4 border-t border-dashed border-stone-200 flex items-end justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">${moneyUsd(tour.priceKsh)}</span>
+            <span class="text-xl font-extrabold text-ink leading-none">${moneyKsh(tour.priceKsh)}</span>
+            <span class="text-[11px] font-medium text-slate-400">/ person</span>
+          </div>
+          <a href="#/tour/${tour.id}" class="btn-shine bg-ink hover:bg-ochre text-white text-xs font-bold px-4 py-2.5 rounded-full transition shadow">
+            View Safari &rarr;
+          </a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+/* =======================================================
+   4. RENDER FUNCTIONS
+   ======================================================= */
+function renderHomePage() {
+  const featured = [...TOURS].sort((a, b) => computeTourRating(b).avg - computeTourRating(a).avg).slice(0, 3);
+  const gridAll = TOURS.slice(0, 6).map(TourCardComponent).join('');
+
+  return `
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[82vh] flex items-end overflow-hidden pb-12 pt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+        <div class="max-w-3xl glass-dark text-white p-7 sm:p-11 rounded-[32px] border border-amber-300/20 shadow-2xl anim-fade">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-amber-300/30 text-amber-200 rounded-full pl-2 pr-4 py-1 text-xs font-bold mb-4">
+            <span class="bg-ochre text-white px-2 py-0.5 rounded-full text-[10px]">LIVE SAVANNA</span>
+            <span>Open safari browsing • Sign in to book & leave reviews</span>
+          </div>
+          <h1 class="font-display font-extrabold text-[clamp(36px,6vw,72px)] leading-[0.98] text-white">
+            Tembea Kenya.<br>
+            <span class="italic font-normal text-savannaGold">Where the Wild</span> Calls.
+          </h1>
+          <p class="text-white/80 text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
+            Watch the animated African savanna horizon behind you — giraffes, tuskers, and safari cruisers beneath Mount Kilimanjaro. Explore every Kenyan itinerary without an account, then sign in to book securely with Stripe or M-Pesa.
+          </p>
+
+          <!-- HERO SEARCH BOX -->
+          <div class="mt-6 bg-white/95 rounded-2xl p-2.5 flex flex-col sm:flex-row gap-2 text-ink shadow-soft">
+            <div class="flex items-center gap-2.5 bg-sand rounded-xl px-3.5 py-2.5 border border-black/5">
+              <span class="text-slate-400">🔍</span>
+              <input id="heroSearchInput" type="text" placeholder="Search Maasai Mara, Amboseli, Diani, Lamu…" class="w-full bg-transparent text-sm font-semibold outline-none">
+            </div>
+            <select id="heroDiffSelect" class="bg-sand rounded-xl px-3.5 py-2.5 text-xs font-bold border border-black/5 text-slate-700 outline-none">
+              <option value="all">All Difficulties</option>
+              <option value="easy">Easy (Relaxed / Beach)</option>
+              <option value="medium">Medium (Game Drives)</option>
+              <option value="difficult">Difficult (Alpine Trek)</option>
+            </select>
+            <button onclick="handleHeroSearch()" class="btn-shine bg-ochre hover:bg-ochreDark text-white text-sm font-bold px-6 py-3 rounded-xl transition">
+              Find Safaris
+            </button>
+          </div>
+
+          <!-- KEY STATS -->
+          <div class="flex flex-wrap gap-8 mt-7 pt-5 border-t border-white/15 text-white">
+            <div>
+              <div class="font-display text-2xl font-bold text-savannaGold">9 Iconic</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-white/60">Kenyan Circuits</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl font-bold text-savannaGold">4.9 ★</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-white/60">Verified Reviews</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl font-bold text-savannaGold">Stripe & M-Pesa</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-white/60">Instant E-Tickets</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATION TICKER -->
+    <div class="bg-ink text-amber-200/80 py-3 overflow-hidden border-y border-amber-300/15">
+      <div class="marquee text-xs font-bold tracking-[0.25em] uppercase">
+        <span>MAASAI MARA RIVER CROSSING</span><span class="text-ochre">✦</span>
+        <span>AMBOSELI KILIMANJARO TUSKERS</span><span class="text-ochre">✦</span>
+        <span>DIANI SWAHILI COAST</span><span class="text-ochre">✦</span>
+        <span>LAMU OLD STONE TOWN</span><span class="text-ochre">✦</span>
+        <span>MOUNT KENYA POINT LENANA</span><span class="text-ochre">✦</span>
+        <span>SAMBURU SPECIAL FIVE</span><span class="text-ochre">✦</span>
+        <span>TSAVO RED ELEPHANTS</span><span class="text-ochre">✦</span>
+        <span>LAKE NAKURU RHINO SANCTUARY</span><span class="text-ochre">✦</span>
+        <span>NAIROBI CITY WILDLIFE</span><span class="text-ochre">✦</span>
+      </div>
+    </div>
+
+    <!-- TOP RATED EXPEDITIONS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+      <div class="glass-subtle rounded-[32px] p-6 sm:p-10 shadow-soft border border-amber-900/10">
+        <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-[11px] font-bold tracking-widest text-ochre uppercase">Open Traveler Browsing</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-ink mt-1">
+              Most Loved Kenyan Safaris 🇰🇪
+            </h2>
+          </div>
+          <a href="#/tours" class="text-sm font-bold text-ochre hover:underline flex items-center gap-1">
+            <span>View all ${TOURS.length} safaris</span> &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          ${featured.map(TourCardComponent).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE PROP & ARCHITECTURE HIGHLIGHT -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+      <div class="glass-dark text-white rounded-[32px] p-8 sm:p-12 border border-amber-300/20 shadow-soft grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="text-[11px] font-bold tracking-widest text-savannaGold uppercase">Complete Safari Booking Engine</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight mt-1 text-white">
+            Browse freely.<br>Sign in to book with Stripe & review.
+          </h2>
+          <div class="mt-6 space-y-4 text-sm text-white/80">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-stripeViolet text-white font-bold grid place-items-center shrink-0">S</div>
+              <div>
+                <h4 class="font-bold text-white">Stripe Checkout + Kenyan M-Pesa STK</h4>
+                <p class="text-xs text-white/60 mt-0.5">Test with Stripe demo card <code class="text-amber-300">4242 4242 4242 4242</code> or Kenyan M-Pesa phone number. Generates an instant verifiable PDF/printable E-Ticket.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-savannaGold text-ink font-bold grid place-items-center shrink-0">★</div>
+              <div>
+                <h4 class="font-bold text-white">Interactive Star Ratings & Reviews</h4>
+                <p class="text-xs text-white/60 mt-0.5">Signed-in adventurers can submit ratings and reviews. You can edit or delete your own reviews directly from the tour page or user dashboard.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold grid place-items-center shrink-0">👤</div>
+              <div>
+                <h4 class="font-bold text-white">Protected Account Hub & Password Management</h4>
+                <p class="text-xs text-white/60 mt-0.5">Update traveler profile name, email, avatar photo URL, and reset your password anytime with protected route security.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#/tours" class="btn-shine bg-ochre hover:bg-ochreDark text-white text-xs font-bold px-6 py-3 rounded-full transition">Browse All Tours</a>
+            <a href="#/login" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-6 py-3 rounded-full transition border border-white/20">Sign In to Book</a>
+          </div>
+        </div>
+
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1000&q=80" alt="Safari Cruiser" class="rounded-2xl object-cover w-full h-[360px] border border-amber-300/20 shadow-2xl">
+          <div class="absolute -bottom-4 -left-4 glass-light text-ink p-3.5 rounded-2xl shadow-soft border border-black/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-mpesaGreen text-white grid place-items-center font-bold text-sm">M</div>
+            <div>
+              <div class="text-xs font-extrabold">Instant E-Ticket Issued</div>
+              <div class="text-[10px] text-slate-500">Stored in My Bookings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE THE ATLAS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="glass-subtle rounded-[32px] p-6 sm:p-10 shadow-soft border border-amber-900/10">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <span class="text-[11px] font-bold tracking-widest text-ochre uppercase">All 9 Kenyan Circuits</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-0.5">
+              Explore the Kenyan Atlas
+            </h2>
+          </div>
+          <a href="#/tours" class="text-xs font-bold bg-ink hover:bg-ochre text-white px-4 py-2.5 rounded-full transition">
+            View All Safaris &rarr;
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${gridAll}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/* =======================================================
+   5. ROUTE HANDLING & MORE
+   ======================================================= */
+// ... [rest of the code follows: tours page, detail page, auth, etc.] would be included
+
+/* =======================================================
+   BOOTSTRAP INITIALIZATION
+   ======================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  initSavannaSkyCanvas();
+  updateHeader();
+  router();
+});
+window.addEventListener('hashchange', router);

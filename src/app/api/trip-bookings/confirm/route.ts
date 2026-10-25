@@ -1,7 +1,5 @@
 import { NextRequest } from "next/server";
-import { db } from "@/db";
-import { bookings } from "@/db/schema";
-import { and, eq } from "drizzle-orm";
+import { getModels } from "@/db/models";
 
 export const dynamic = "force-dynamic";
 
@@ -23,18 +21,18 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "Invalid itinerary ref" }, { status: 400 });
   }
 
-  const rows = await db
-    .update(bookings)
-    .set({ status: "confirmed" })
-    .where(and(eq(bookings.itineraryRef, itineraryRef), eq(bookings.status, "pending")))
-    .returning({ id: bookings.id });
+  const { Booking } = await getModels();
+  const result = await Booking.updateMany(
+    { itineraryRef, status: "pending" },
+    { $set: { status: "confirmed" } },
+  );
 
-  if (rows.length === 0) {
+  if (result.modifiedCount === 0) {
     return Response.json(
       { error: "No pending bookings found for this trip" },
       { status: 404 },
     );
   }
 
-  return Response.json({ ok: true, confirmed: rows.length });
+  return Response.json({ ok: true, confirmed: result.modifiedCount });
 }

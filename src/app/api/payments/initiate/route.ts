@@ -1,7 +1,5 @@
 import { NextRequest } from "next/server";
-import { db } from "@/db";
-import { bookings, listings } from "@/db/schema";
-import { and, eq } from "drizzle-orm";
+import { getModels } from "@/db/models";
 import { initiateStkPush } from "@/lib/payments";
 import { bookingRef } from "@/lib/format";
 
@@ -31,26 +29,15 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "Provide a valid booking id or itinerary ref" }, { status: 400 });
   }
 
+  const { Booking, Listing } = await getModels();
+
   // ---- Whole-trip itinerary: one STK push for the combined total ----
   if (ITN_RE.test(itineraryRef)) {
-    const rows = await db
-      .select({
-        id: bookings.id,
-        status: bookings.status,
-        paymentMethod: bookings.paymentMethod,
-        guestPhone: bookings.guestPhone,
-        guestEmail: bookings.guestEmail,
-        totalKes: bookings.totalKes,
-        tripName: bookings.tripName,
-      })
-      .from(bookings)
-      .where(
-        and(
-          eq(bookings.itineraryRef, itineraryRef),
-          eq(bookings.status, "pending"),
-          eq(bookings.paymentMethod, "mpesa"),
-        ),
-      );
+    const rows = await Booking.find({
+      itineraryRef,
+      status: "pending",
+      paymentMethod: "mpesa",
+    }).lean();
 
     if (rows.length === 0) {
       return Response.json(
@@ -91,25 +78,15 @@ export async function POST(req: NextRequest) {
   }
 
   // ---- Single booking (existing flow) ----
-  const rows = await db
-    .select({
-      id: bookings.id,
-      status: bookings.status,
-      paymentMethod: bookings.paymentMethod,
-      guestPhone: bookings.guestPhone,
-      guestEmail: bookings.guestEmail,
-      totalKes: bookings.totalKes,
-      listingTitle: listings.title,
-    })
-    .from(bookings)
-    .innerJoin(listings, eq(bookings.listingId, listings.id))
-    .where(eq(bookings.id, bookingId))
-    .limit(1);
+  const b = await Booking.findOne({ id: bookingId }).lean();
 
-  if (rows.length === 0) {
+  if (!b) {
     return Response.json({ error: "Booking not found" }, { status: 404 });
   }
-  const b = rows[0];
+  const listing = await Listing.findOne({ id: b.listingId })
+    .select({ title: 1 })
+    .lean();
+  const listingTitle = listing?.title ?? "Safari stay";
 
   if (b.status !== "pending") {
     return Response.json({ error: "Only pending M-Pesa bookings can be paid" }, { status: 409 });
@@ -126,7 +103,7 @@ export async function POST(req: NextRequest) {
     phone: b.guestPhone,
     amountKes: b.totalKes,
     email: b.guestEmail ?? undefined,
-    narrative: `${b.listingTitle} · ${bookingRef(b.id)}`,
+    narrative: `${listingTitle} · ${bookingRef(b.id)}`,
   });
 
   if (!result.ok) {

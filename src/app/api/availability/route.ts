@@ -1,7 +1,5 @@
 import { NextRequest } from "next/server";
-import { db } from "@/db";
-import { bookings } from "@/db/schema";
-import { and, desc, eq, ne } from "drizzle-orm";
+import { getModels } from "@/db/models";
 import { seasonForDate, SEASON_LABEL, SEASON_EMOJI } from "@/lib/seasons";
 import { getUsdToKes } from "@/lib/currency";
 
@@ -13,11 +11,11 @@ export async function GET(req: NextRequest) {
     return Response.json({ error: "Invalid listingId" }, { status: 400 });
   }
 
-  const rows = await db
-    .select({ checkIn: bookings.checkIn, checkOut: bookings.checkOut })
-    .from(bookings)
-    .where(and(eq(bookings.listingId, listingId), ne(bookings.status, "cancelled")))
-    .orderBy(desc(bookings.checkIn));
+  const { Booking } = await getModels();
+  const rows = await Booking.find({ listingId, status: { $ne: "cancelled" } })
+    .select({ checkIn: 1, checkOut: 1 })
+    .sort({ checkIn: -1 })
+    .lean();
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);

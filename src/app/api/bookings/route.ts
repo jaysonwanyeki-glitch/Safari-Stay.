@@ -1,8 +1,7 @@
 import { NextRequest } from "next/server";
-import { db } from "@/db";
-import { bookings, listings } from "@/db/schema";
-import { and, desc, eq, gt, ilike, lt, ne, sql } from "drizzle-orm";
+import { getModels } from "@/db/models";
 import { bookingRef } from "@/lib/format";
+import { sendBookingConfirmationEmail } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
 
@@ -54,55 +53,64 @@ export async function GET(req: NextRequest) {
     return Response.json({ error: "Provide a reference code or email" }, { status: 400 });
   }
 
-  const conditions = [];
+  const conditions: Record<string, unknown> = {};
   const itn = ref.trim() ? ITN_RE.test(ref.trim()) : false;
   const id = ref.trim() && !itn ? refToId(ref) : null;
   if (ref.trim() && !itn && id === null) {
     return Response.json({ error: "That reference code looks invalid" }, { status: 400 });
   }
-  if (itn) conditions.push(eq(bookings.itineraryRef, ref.trim().toUpperCase()));
-  if (id !== null) conditions.push(eq(bookings.id, id));
-  if (email) conditions.push(ilike(bookings.guestEmail, email));
+  if (itn) conditions.itineraryRef = ref.trim().toUpperCase();
+  if (id !== null) conditions.id = id;
+  if (email) conditions.guestEmail = new RegExp(`^${email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
 
-  const rows = await db
-    .select({
-      id: bookings.id,
-      listingId: bookings.listingId,
-      guestName: bookings.guestName,
-      guestEmail: bookings.guestEmail,
-      guestPhone: bookings.guestPhone,
-      guestVerified: bookings.guestVerified,
-      paymentMethod: bookings.paymentMethod,
-      status: bookings.status,
-      transferRequested: bookings.transferRequested,
-      transferFee: bookings.transferFee,
-      itineraryRef: bookings.itineraryRef,
-      tripName: bookings.tripName,
-      checkIn: bookings.checkIn,
-      checkOut: bookings.checkOut,
-      guests: bookings.guests,
-      nights: bookings.nights,
-      totalKes: bookings.totalKes,
-      createdAt: bookings.createdAt,
-      listingTitle: listings.title,
-      listingSlug: listings.slug,
-      listingImage: sql<string>`${listings.imageUrls}[1]`,
-      listingLocation: listings.locationName,
-      listingRegion: listings.region,
-      listingHostPhone: listings.hostPhone,
+  const { Booking } = await getModels();
+  const rows = await Booking.find(conditions).sort({ checkIn: -1 }).lean();
+
+  // Resolve the listing details for each booking (MongoDB has no joins here).
+  const { Listing } = await getModels();
+  const listingIds = [...new Set(rows.map((r) => r.listingId))];
+  const listings = listingIds.length
+    ? await Listing.find({ id: { $in: listingIds } }).lean()
+    : [];
+  const byId = new Map(listings.map((l) => [l.id, l]));
+
+  const bookingsOut = rows
+    .map((r) => {
+      const l = byId.get(r.listingId);
+      return {
+        id: r.id,
+        listingId: r.listingId,
+        guestName: r.guestName,
+        guestEmail: r.guestEmail,
+        guestPhone: r.guestPhone,
+        guestVerified: r.guestVerified,
+        paymentMethod: r.paymentMethod,
+        status: r.status,
+        transferRequested: r.transferRequested,
+        transferFee: r.transferFee,
+        itineraryRef: r.itineraryRef,
+        tripName: r.tripName,
+        checkIn: r.checkIn,
+        checkOut: r.checkOut,
+        guests: r.guests,
+        nights: r.nights,
+        totalKes: r.totalKes,
+        createdAt: r.createdAt,
+        listingTitle: l?.title ?? "",
+        listingSlug: l?.slug ?? "",
+        listingImage: l?.imageUrls?.[1] ?? l?.imageUrls?.[0] ?? "",
+        listingLocation: l?.locationName ?? "",
+        listingRegion: l?.region ?? "",
+        listingHostPhone: l?.hostPhone ?? null,
+      };
     })
-    .from(bookings)
-    .innerJoin(listings, eq(bookings.listingId, listings.id))
-    .where(conditions.length ? and(...conditions) : undefined)
-    .orderBy(desc(bookings.checkIn));
-
-  return Response.json({
-    bookings: rows.map((r) => ({
+    .map((r) => ({
       ...r,
       ref: bookingRef(r.id),
       status: displayStatus(r),
-    })),
-  });
+    }));
+
+  return Response.json({ bookings: bookingsOut });
 }
 
 export async function POST(req: NextRequest) {
@@ -155,50 +163,65 @@ export async function POST(req: NextRequest) {
 
   // Reject if the requested stay overlaps any existing booking (real availability).
   // Cancelled bookings no longer block dates.
-  const clashes = await db
-    .select({ checkIn: bookings.checkIn, checkOut: bookings.checkOut })
-    .from(bookings)
-    .where(
-      and(
-        eq(bookings.listingId, listingId),
-        ne(bookings.status, "cancelled"),
-        lt(bookings.checkIn, checkOut),
-        gt(bookings.checkOut, checkIn),
-      ),
-    )
-    .limit(1);
-  if (clashes.length > 0) {
+  const { Booking, Listing } = await getModels();
+  const clash = await Booking.findOne({
+    listingId,
+    status: { $ne: "cancelled" },
+    // String dates compare lexicographically, so plain comparisons work here.
+    checkIn: { $lt: checkOut },
+    checkOut: { $gt: checkIn },
+  })
+    .select({ checkIn: 1, checkOut: 1 })
+    .lean();
+  if (clash) {
     return Response.json({ error: "Those dates are already booked" }, { status: 409 });
   }
 
-  const listing = await db.select({ id: listings.id }).from(listings).where(eq(listings.id, listingId)).limit(1);
-  if (listing.length === 0) {
+  const listing = await Listing.findOne({ id: listingId })
+    .select({ id: 1, title: 1, locationName: 1 })
+    .lean();
+  if (!listing) {
     return Response.json({ error: "Listing not found" }, { status: 404 });
   }
 
-  const [row] = await db
-    .insert(bookings)
-    .values({
-      listingId,
-      guestName,
-      guestEmail,
-      guestPhone: guestPhone || null,
-      guestVerified,
-      checkIn,
-      checkOut,
-      guests,
-      nights,
-      totalKes: Number.isFinite(totalKes) ? Math.round(totalKes) : 0,
-      paymentMethod,
-      // M-Pesa bookings wait for the STK push PIN; pay-at-property confirms instantly.
-      status: paymentMethod === "mpesa" ? "pending" : "confirmed",
-      transferRequested,
-      transferFee: Number.isFinite(transferFee) ? Math.round(transferFee) : 0,
-    })
-    .returning({ id: bookings.id });
+  const row = await Booking.create({
+    listingId,
+    guestName,
+    guestEmail,
+    guestPhone: guestPhone || null,
+    guestVerified,
+    checkIn,
+    checkOut,
+    guests,
+    nights,
+    totalKes: Number.isFinite(totalKes) ? Math.round(totalKes) : 0,
+    paymentMethod,
+    // M-Pesa bookings wait for the STK push PIN; pay-at-property confirms instantly.
+    status: paymentMethod === "mpesa" ? "pending" : "confirmed",
+    transferRequested,
+    transferFee: Number.isFinite(transferFee) ? Math.round(transferFee) : 0,
+  });
+
+  const ref = bookingRef(row.id);
+  const status = paymentMethod === "mpesa" ? "pending" : "confirmed";
+
+  // Send confirmation email (non-blocking — don't fail the booking if email fails)
+  sendBookingConfirmationEmail({
+    guestName,
+    guestEmail,
+    ref,
+    listingTitle: listing.title,
+    listingLocation: listing.locationName,
+    checkIn,
+    checkOut,
+    nights,
+    guests,
+    totalKes,
+    paymentMethod,
+  }).catch((err) => console.error("[bookings] Email error:", err));
 
   return Response.json(
-    { ok: true, id: row.id, status: paymentMethod === "mpesa" ? "pending" : "confirmed" },
+    { ok: true, id: row.id, status },
     { status: 201 },
   );
 }

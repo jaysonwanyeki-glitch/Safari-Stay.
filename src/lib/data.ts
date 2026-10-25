@@ -1,17 +1,6 @@
-import { db } from "@/db";
-import { bookings, listings, reviews } from "@/db/schema";
+import { getModels, type ListingDoc } from "@/db/models";
 import { haversineKm, matchesNear, siteCoordsFor } from "@/lib/nearby";
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  gte,
-  lte,
-  ne,
-  sql,
-  type SQL,
-} from "drizzle-orm";
+import type { QueryFilter } from "mongoose";
 
 /** A listing with numeric fields parsed for clean client usage. */
 export type PublicListing = {
@@ -104,7 +93,7 @@ export type ListFilter = {
   sort?: ListSort;
 };
 
-type ListingRow = typeof listings.$inferSelect;
+type ListingRow = ListingDoc;
 
 function toPublic(row: ListingRow): PublicListing {
   return {
@@ -152,51 +141,40 @@ function toPublic(row: ListingRow): PublicListing {
 }
 
 export async function getListings(filter: ListFilter = {}): Promise<PublicListing[]> {
-  const conditions: SQL[] = [];
+  const { Listing } = await getModels();
+  const query: QueryFilter<ListingDoc> = {};
 
-  if (filter.region && filter.region !== "all") {
-    conditions.push(eq(listings.region, filter.region));
-  }
-  if (filter.type && filter.type !== "all") {
-    conditions.push(eq(listings.propertyType, filter.type));
-  }
-  if (filter.tier && filter.tier !== "all") {
-    conditions.push(eq(listings.priceTier, filter.tier));
-  }
+  if (filter.region && filter.region !== "all") query.region = filter.region;
+  if (filter.type && filter.type !== "all") query.propertyType = filter.type;
+  if (filter.tier && filter.tier !== "all") query.priceTier = filter.tier;
   if (filter.guests && filter.guests > 0) {
-    conditions.push(gte(listings.maxGuests, filter.guests));
+    query.maxGuests = { $gte: filter.guests };
   }
-  if (filter.minPrice && filter.minPrice > 0) {
-    conditions.push(gte(listings.pricePerNight, filter.minPrice));
-  }
-  if (filter.maxPrice && filter.maxPrice > 0) {
-    conditions.push(lte(listings.pricePerNight, filter.maxPrice));
-  }
+  const price: Record<string, number> = {};
+  if (filter.minPrice && filter.minPrice > 0) price.$gte = filter.minPrice;
+  if (filter.maxPrice && filter.maxPrice > 0) price.$lte = filter.maxPrice;
+  if (Object.keys(price).length > 0) query.pricePerNight = price;
+
   const sort = filter.sort ?? "recommended";
-  const orderBys: SQL[] = [];
+  const sortSpec: [string, 1 | -1][] = [];
   switch (sort) {
     case "price_asc":
-      orderBys.push(asc(listings.pricePerNight));
+      sortSpec.push(["pricePerNight", 1]);
       break;
     case "price_desc":
-      orderBys.push(desc(listings.pricePerNight));
+      sortSpec.push(["pricePerNight", -1]);
       break;
     case "rating":
-      orderBys.push(desc(listings.rating), desc(listings.reviewsCount));
+      sortSpec.push(["rating", -1], ["reviewsCount", -1]);
       break;
     case "reviews":
-      orderBys.push(desc(listings.reviewsCount));
+      sortSpec.push(["reviewsCount", -1]);
       break;
     default:
-      orderBys.push(desc(listings.featured), desc(listings.rating), desc(listings.reviewsCount));
+      sortSpec.push(["featured", -1], ["rating", -1], ["reviewsCount", -1]);
   }
 
-  const rows = await db
-    .select()
-    .from(listings)
-    .where(conditions.length ? and(...conditions) : undefined)
-    .orderBy(...orderBys);
-
+  const rows = await Listing.find(query).sort(sortSpec).lean();
   let items = rows.map(toPublic);
 
   // Text & "near" matching runs in memory against the full row set — the
@@ -251,59 +229,49 @@ export async function getListings(filter: ListFilter = {}): Promise<PublicListin
 }
 
 export async function getFeaturedListings(limit = 8): Promise<PublicListing[]> {
-  const rows = await db
-    .select()
-    .from(listings)
-    .where(eq(listings.featured, true))
-    .orderBy(desc(listings.rating))
-    .limit(limit);
+  const { Listing } = await getModels();
+  const rows = await Listing.find({ featured: true }).sort({ rating: -1 }).limit(limit).lean();
   return rows.map(toPublic);
 }
 
 /** Cheapest stays first — powers the "Budget" rail. */
 export async function getBudgetListings(limit = 8): Promise<PublicListing[]> {
-  const rows = await db
-    .select()
-    .from(listings)
-    .orderBy(asc(listings.pricePerNight))
-    .limit(limit);
+  const { Listing } = await getModels();
+  const rows = await Listing.find().sort({ pricePerNight: 1 }).limit(limit).lean();
   return rows.map(toPublic);
 }
 
 /** Premium stays — powers the "Luxury" rail. */
 export async function getLuxuryListings(limit = 8): Promise<PublicListing[]> {
-  const rows = await db
-    .select()
-    .from(listings)
-    .where(eq(listings.priceTier, "luxury"))
-    .orderBy(desc(listings.rating))
-    .limit(limit);
+  const { Listing } = await getModels();
+  const rows = await Listing.find({ priceTier: "luxury" })
+    .sort({ rating: -1 })
+    .limit(limit)
+    .lean();
   return rows.map(toPublic);
 }
 
 export async function getListingBySlug(slug: string): Promise<PublicListing | null> {
-  const rows = await db.select().from(listings).where(eq(listings.slug, slug)).limit(1);
-  if (rows.length === 0) return null;
-  return toPublic(rows[0]);
+  const { Listing } = await getModels();
+  const row = await Listing.findOne({ slug }).lean();
+  if (!row) return null;
+  return toPublic(row);
 }
 
 /** All booking date ranges for a listing — powers the availability strip.
  * Cancelled bookings are excluded: cancelling frees the dates again. */
 export async function getBookedRanges(listingId: number): Promise<BookedRange[]> {
-  const rows = await db
-    .select({ checkIn: bookings.checkIn, checkOut: bookings.checkOut })
-    .from(bookings)
-    .where(and(eq(bookings.listingId, listingId), ne(bookings.status, "cancelled")));
+  const { Booking } = await getModels();
+  const rows = await Booking.find({ listingId, status: { $ne: "cancelled" } })
+    .select({ checkIn: 1, checkOut: 1 })
+    .lean();
   return rows;
 }
 
 
 export async function getReviewsForListing(listingId: number): Promise<PublicReview[]> {
-  const rows = await db
-    .select()
-    .from(reviews)
-    .where(eq(reviews.listingId, listingId))
-    .orderBy(desc(reviews.id));
+  const { Review } = await getModels();
+  const rows = await Review.find({ listingId }).sort({ id: -1 }).lean();
   return rows.map((r) => ({
     id: r.id,
     guestName: r.guestName,
@@ -319,12 +287,11 @@ export async function getNearbyListings(
   listing: PublicListing,
   limit = 4,
 ): Promise<PublicListing[]> {
-  const rows = await db
-    .select()
-    .from(listings)
-    .where(eq(listings.region, listing.region))
-    .orderBy(desc(listings.rating))
-    .limit(limit + 1);
+  const { Listing } = await getModels();
+  const rows = await Listing.find({ region: listing.region })
+    .sort({ rating: -1 })
+    .limit(limit + 1)
+    .lean();
 
   const filtered = rows
     .filter((r) => r.id !== listing.id)
@@ -333,11 +300,7 @@ export async function getNearbyListings(
 
   if (filtered.length >= limit) return filtered;
 
-  const extra = await db
-    .select()
-    .from(listings)
-    .orderBy(desc(listings.rating))
-    .limit(limit * 2);
+  const extra = await Listing.find().sort({ rating: -1 }).limit(limit * 2).lean();
 
   const seen = new Set<number>([listing.id, ...filtered.map((f) => f.id)]);
   for (const r of extra) {
@@ -351,33 +314,23 @@ export async function getNearbyListings(
 }
 
 export async function getRegionCounts(): Promise<Record<string, number>> {
-  const rows = await db
-    .select({
-      region: listings.region,
-      count: sql<number>`count(*)::int`,
-    })
-    .from(listings)
-    .groupBy(listings.region);
+  const { Listing } = await getModels();
+  const rows = await Listing.aggregate<{ _id: string; count: number }>([
+    { $group: { _id: "$region", count: { $sum: 1 } } },
+  ]);
   const map: Record<string, number> = {};
-  for (const r of rows) map[r.region] = r.count;
+  for (const r of rows) map[r._id] = r.count;
   return map;
 }
 
 export async function getListingStats(): Promise<{ stays: number; regions: number; parks: number }> {
-  const row = await db
-    .select({ stays: sql<number>`count(*)::int` })
-    .from(listings);
-  const regionRow = await db
-    .select({ count: sql<number>`count(distinct ${listings.region})::int` })
-    .from(listings);
-  const parkRow = await db
-    .select({ count: sql<number>`count(distinct ${listings.locationName})::int` })
-    .from(listings);
-  return {
-    stays: row[0]?.stays ?? 0,
-    regions: regionRow[0]?.count ?? 0,
-    parks: parkRow[0]?.count ?? 0,
-  };
+  const { Listing } = await getModels();
+  const [stays, regions, parks] = await Promise.all([
+    Listing.countDocuments(),
+    Listing.distinct("region").then((r) => r.length),
+    Listing.distinct("locationName").then((r) => r.length),
+  ]);
+  return { stays, regions, parks };
 }
 
 export function toMarkers(items: PublicListing[]): ListingMarker[] {

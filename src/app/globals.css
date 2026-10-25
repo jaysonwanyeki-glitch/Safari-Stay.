@@ -126,3 +126,257 @@ body {
 .animate-sway {
   animation: sway 7s ease-in-out infinite;
 }
+
+/* ===== SafariBackground animations ===== */
+
+/* Birds flying across the sky */
+@keyframes fly-bird {
+  0%   { transform: translateX(-60px); }
+  100% { transform: translateX(1520px); }
+}
+.animate-fly-bird-1 {
+  animation: fly-bird 28s linear infinite;
+}
+.animate-fly-bird-2 {
+  animation: fly-bird 34s linear 4s infinite;
+}
+.animate-fly-bird-3 {
+  animation: fly-bird 22s linear 8s infinite;
+}
+.animate-fly-bird-4 {
+  animation: fly-bird 40s linear 2s infinite;
+}
+.animate-fly-bird-5 {
+  animation: fly-bird 30s linear 12s infinite;
+}
+
+/* Acacia canopy sway */
+@keyframes sway-tree {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50%      { transform: translateX(3px) rotate(0.8deg); }
+}
+.animate-sway-tree {
+  animation: sway-tree 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.animate-sway-tree-alt {
+  animation: sway-tree 7.5s ease-in-out 1.5s infinite;
+  transform-origin: bottom center;
+}
+
+/* Giraffe subtle breathing sway */
+@keyframes giraffe-breathe {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-2px) rotate(0.3deg); }
+}
+.animate-giraffe-breathe {
+  animation: giraffe-breathe 8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Tall grass sway */
+@keyframes sway-grass {
+  0%, 100% { transform: skewX(0deg); }
+  33%      { transform: skewX(2deg); }
+  66%      { transform: skewX(-1.5deg); }
+}
+.animate-sway-grass {
+  animation: sway-grass 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.animate-sway-grass-alt {
+  animation: sway-grass 5s ease-in-out 0.8s infinite;
+  transform-origin: bottom center;
+}
+
+/* Zebra grazing sway */
+@keyframes graze-zebra {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  30%      { transform: translateX(3px) translateY(1px); }
+  60%      { transform: translateX(-2px) translateY(0); }
+}
+.animate-graze-zebra {
+  animation: graze-zebra 7s ease-in-out infinite;
+}
+
+/* Wildebeest herd walk */
+@keyframes walk-wildebeest {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25%      { transform: translateX(4px) translateY(-1px); }
+  50%      { transform: translateX(0) translateY(0); }
+  75%      { transform: translateX(-2px) translateY(-1px); }
+}
+.animate-walk-wildebeest {
+  animation: walk-wildebeest 5.5s ease-in-out infinite;
+}
+
+/* Zebra tail flick — quick whip with long rest */
+@keyframes tail-flick {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  75%           { transform: rotate(14deg); }
+  80%           { transform: rotate(-6deg); }
+  85%           { transform: rotate(8deg); }
+  90%           { transform: rotate(0deg); }
+}
+.animate-tail-flick {
+  animation: tail-flick 4s ease-in-out infinite;
+}
+
+/* Wildebeest head toss — short upward flick with rest */
+@keyframes head-toss {
+  0%, 55%, 100% { transform: rotate(0deg) translateY(0); }
+  60%           { transform: rotate(-4deg) translateY(-3px); }
+  66%           { transform: rotate(2deg) translateY(-1px); }
+  72%           { transform: rotate(0deg) translateY(0); }
+}
+.animate-head-toss {
+  animation: head-toss 5s ease-in-out infinite;
+}
+
+/* Elephant slow walk bob */
+@keyframes walk-elephant {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25%      { transform: translateX(2px) translateY(-1px); }
+  50%      { transform: translateX(0) translateY(0); }
+  75%      { transform: translateX(-1px) translateY(-1px); }
+}
+.animate-walk-elephant {
+  animation: walk-elephant 6s ease-in-out infinite;
+}
+
+/* Sun halo pulse */
+@keyframes sun-pulse {
+  0%, 100% { opacity: 0.06; transform: scale(1); }
+  50%      { opacity: 0.10; transform: scale(1.08); }
+}
+.animate-sun-pulse {
+  animation: sun-pulse 8s ease-in-out infinite;
+}
+.animate-sun-pulse-delayed {
+  animation: sun-pulse 8s ease-in-out 2s infinite;
+}
+
+/* Cloud drift */
+@keyframes drift-slow {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(120px); }
+}
+@keyframes drift-medium {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100px); }
+}
+.animate-drift-slow {
+  animation: drift-slow 60s ease-in-out infinite alternate;
+}
+.animate-drift-medium {
+  animation: drift-medium 45s ease-in-out infinite alternate;
+}
+
+/* Floating dust motes */
+@keyframes float-dust {
+  0%   { transform: translateY(0) translateX(0); opacity: 0.06; }
+  25%  { transform: translateY(-40px) translateX(8px); opacity: 0.12; }
+  50%  { transform: translateY(-80px) translateX(-4px); opacity: 0.08; }
+  75%  { transform: translateY(-120px) translateX(6px); opacity: 0.10; }
+  100% { transform: translateY(-160px) translateX(0); opacity: 0.04; }
+}
+.animate-float-dust {
+  animation: float-dust 18s ease-in-out infinite;
+}
+
+/* ===== CinematicForestHero ===== */
+
+/* Extremely slow ken-burns breathing zoom on the forest background */
+@keyframes hero-ken-burns {
+  0%   { transform: scale(1.08) translate3d(0, 0, 0); }
+  100% { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
+}
+.hero-zoom {
+  animation: hero-ken-burns 90s ease-in-out infinite alternate;
+}
+
+/* Soft moving light rays through the canopy */
+@keyframes hero-rays {
+  0%, 100% { opacity: 0.12; transform: skewX(-14deg) translateY(-3%); }
+  50%      { opacity: 0.28; transform: skewX(-10deg) translateY(3%); }
+}
+.hero-rays {
+  animation: hero-rays 18s ease-in-out infinite;
+}
+
+/* Fine animated film grain (steps for organic flicker) */
+@keyframes hero-grain {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-1.5%, 1%); }
+  50%  { transform: translate(1%, -1.5%); }
+  75%  { transform: translate(-1%, 1.5%); }
+  100% { transform: translate(0, 0); }
+}
+.hero-grain {
+  animation: hero-grain 1.6s steps(4) infinite;
+}
+
+/* Page-load reveals */
+@keyframes hero-reveal-in {
+  from { opacity: 0; transform: translateY(26px); filter: blur(10px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+.hero-reveal { opacity: 0; }
+.hero-mounted .hero-reveal {
+  animation: hero-reveal-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Letter-by-letter title reveal (upward + blur-to-sharp) */
+@keyframes hero-letter-in {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(12px); }
+  to   { opacity: 1; transform: translateY(0);      filter: blur(0); }
+}
+.hero-letter { opacity: 0; display: inline-block; }
+.hero-mounted .hero-letter {
+  animation: hero-letter-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Nav underline: grows from the centre outward on hover; persistent when active */
+.hero-nav-link .hero-nav-underline {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-nav-link:hover .hero-nav-underline,
+.hero-nav-link[data-active="true"] .hero-nav-underline {
+  transform: scaleX(1);
+}
+
+/* Action underline: grows from the left */
+.hero-action .hero-action-underline {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-action:hover .hero-action-underline {
+  transform: scaleX(1);
+}
+.hero-action svg,
+.hero-action .hero-action-icon {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.hero-action:hover .hero-action-icon {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 6px rgba(227, 169, 79, 0.55));
+}
+
+/* Reduced motion: show everything immediately, stop loops */
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom,
+  .hero-rays,
+  .hero-grain {
+    animation: none;
+  }
+  .hero-mounted .hero-reveal,
+  .hero-mounted .hero-letter {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
