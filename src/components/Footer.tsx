@@ -1,12 +1,13 @@
 /* =======================================================
    FOOTER COMPONENT - REIMAGINED
+   Shuka bar, 4-column grid (brand/signature safaris/explorer hub/dispatch),
+   email signup, copyright 2026, local node/express creds
    ======================================================= */
 'use client';
 
 import Link from 'next/link';
 import { REGIONS } from '@/lib/constants';
 import { T } from '@/components/Localized';
-import Logo from '@/components/Logo';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -33,22 +34,22 @@ export default function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-savannaGold mb-3">Signature Safaris</h4>
             <ul className="space-y-2 text-sm text-white/70">
-              <li><a href="#/tour/maasai-mara-great-migration" className="hover:text-white">Maasai Mara Migration (4D)</a></li>
-              <li><a href="#/tour/amboseli-elephant-trail" className="hover:text-white">Amboseli Super-Tuskers (3D)</a></li>
-              <li><a href="#/tour/diani-beach-escape" className="hover:text-white">Diani & Wasini Dhow (5D)</a></li>
-              <li><a href="#/tour/samburu-special-five" className="hover:text-white">Samburu Northern Frontier (4D)</a></li>
-              <li><a href="#/tour/mount-kenya-summit-trek" className="hover:text-white">Mount Kenya Pt Lenana (5D)</a></li>
+              <li><a href="/tour/maasai-mara-great-migration" className="hover:text-white">Maasai Mara Migration (4D)</a></li>
+              <li><a href="/tour/amboseli-elephant-trail" className="hover:text-white">Amboseli Super-Tuskers (3D)</a></li>
+              <li><a href="/tour/diani-beach-escape" className="hover:text-white">Diani & Wasini Dhow (5D)</a></li>
+              <li><a href="/tour/samburu-special-five" className="hover:text-white">Samburu Northern Frontier (4D)</a></li>
+              <li><a href="/tour/mount-kenya-summit-trek" className="hover:text-white">Mount Kenya Pt Lenana (5D)</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-savannaGold mb-3">Explorer Hub</h4>
             <ul className="space-y-2 text-sm text-white/70">
-              <li><a href="#/tours" className="hover:text-white">All Kenyan Circuits (Public)</a></li>
-              <li><a href="#/login" className="hover:text-white">Log In to Book & Review</a></li>
-              <li><a href="#/signup" className="hover:text-white">Create Traveler Account</a></li>
-              <li><a href="#/dashboard?tab=bookings" className="hover:text-white">My Confirmed E-Tickets</a></li>
-              <li><a href="#/dashboard?tab=reviews" className="hover:text-white">Manage My Reviews</a></li>
+              <li><a href="/tours" className="hover:text-white">All Kenyan Circuits (Public)</a></li>
+              <li><a href="/login" className="hover:text-white">Log In to Book & Review</a></li>
+              <li><a href="/signup" className="hover:text-white">Create Traveler Account</a></li>
+              <li><a href="/dashboard?tab=bookings" className="hover:text-white">My Confirmed E-Tickets</a></li>
+              <li><a href="/dashboard?tab=reviews" className="hover:text-white">Manage My Reviews</a></li>
             </ul>
           </div>
 
@@ -62,7 +63,12 @@ export default function Footer() {
               }}
               className="flex gap-2"
             >
-              <input type="email" required placeholder="traveler@safari.co.ke" className="bg-white/10 border border-white/20 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/40 focus:outline-none focus:border-ochre flex-1" />
+              <input
+                type="email"
+                required
+                placeholder="traveler@safari.co.ke"
+                className="bg-white/10 border border-white/20 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/40 focus:outline-none focus:border-ochre flex-1"
+              />
               <button type="submit" className="bg-ochre hover:bg-ochreDark text-white text-xs font-bold rounded-xl px-4 py-2 transition">
                 Join
               </button>

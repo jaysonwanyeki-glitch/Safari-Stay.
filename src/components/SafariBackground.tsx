@@ -11,7 +11,7 @@ export default function SafariBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* Warm sand wash */}
-      <div className="absolute inset-0 bg-gradient-to-b from-sand-50 via-sand-100 to-sand-200/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-sand-50 via-sand-100 to-sand-200" />
 
       {/* ---- Clouds layer (slow drift) ---- */}
       <svg className="absolute inset-x-0 top-[6%] h-24 w-full opacity-[0.12]" viewBox="0 0 1440 100" preserveAspectRatio="none">
@@ -48,7 +48,7 @@ export default function SafariBackground() {
       >
         {/* Rolling hills */}
         <path
-          d="M0 468 Q 180 442 380 466 T 760 468 T 1140 464 T 1440 468 L 1440 500 L 0 500 Z"
+          d="M0 468 Q 180 442 380 466 T 760 468 T 1140 464 T 1440 464 L 1440 500 L 0 500 Z"
           fill="#c9b184"
           opacity="0.5"
         />
